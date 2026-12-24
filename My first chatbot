@@ -1,0 +1,195 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": [],
+      "authorship_tag": "ABX9TyMiuKBqCsHnMkLqMvFDn55r",
+      "include_colab_link": true
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "view-in-github",
+        "colab_type": "text"
+      },
+      "source": [
+        "<a href=\"https://colab.research.google.com/github/sonaldayma1990-lab/1st-chatbot/blob/main/My%20first%20chatbot\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 1,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "MpeZAiR1mRA6",
+        "outputId": "ea800bbb-7c70-43e3-f4ac-da68c2709f71"
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Requirement already satisfied: openAI in /usr/local/lib/python3.13/dist-packages (2.54.0)\n",
+            "Requirement already satisfied: anyio<5,>=3.5.0 in /usr/local/lib/python3.13/dist-packages (from openAI) (4.16.0)\n",
+            "Requirement already satisfied: distro<2,>=1.7.0 in /usr/local/lib/python3.13/dist-packages (from openAI) (1.9.0)\n",
+            "Requirement already satisfied: httpx<1,>=0.23.0 in /usr/local/lib/python3.13/dist-packages (from openAI) (0.29.0)\n",
+            "Requirement already satisfied: jiter<1,>=0.10.0 in /usr/local/lib/python3.13/dist-packages (from openAI) (0.20.1)\n",
+            "Requirement already satisfied: pydantic<3,>=1.9.0 in /usr/local/lib/python3.13/dist-packages (from openAI) (2.14.4)\n",
+            "Requirement already satisfied: sniffio in /usr/local/lib/python3.13/dist-packages (from openAI) (1.3.1)\n",
+            "Requirement already satisfied: tqdm>4 in /usr/local/lib/python3.13/dist-packages (from openAI) (4.67.3)\n",
+            "Requirement already satisfied: typing-extensions<5,>=4.14 in /usr/local/lib/python3.13/dist-packages (from openAI) (4.16.0)\n",
+            "Requirement already satisfied: idna>=2.8 in /usr/local/lib/python3.13/dist-packages (from anyio<5,>=3.5.0->openAI) (3.22)\n",
+            "Requirement already satisfied: certifi in /usr/local/lib/python3.13/dist-packages (from httpx<1,>=0.23.0->openAI) (2026.11.20)\n",
+            "Requirement already satisfied: httpcore==1.* in /usr/local/lib/python3.13/dist-packages (from httpx<1,>=0.23.0->openAI) (1.0.9)\n",
+            "Requirement already satisfied: h11>=0.16 in /usr/local/lib/python3.13/dist-packages (from httpcore==1.*->httpx<1,>=0.23.0->openAI) (0.16.0)\n",
+            "Requirement already satisfied: annotated-types>=0.6.0 in /usr/local/lib/python3.13/dist-packages (from pydantic<3,>=1.9.0->openAI) (0.8.0)\n",
+            "Requirement already satisfied: pydantic-core==2.50.5 in /usr/local/lib/python3.13/dist-packages (from pydantic<3,>=1.9.0->openAI) (2.50.5)\n",
+            "Requirement already satisfied: typing-inspection>=0.4.4 in /usr/local/lib/python3.13/dist-packages (from pydantic<3,>=1.9.0->openAI) (0.4.5)\n"
+          ]
+        }
+      ],
+      "source": [
+        "pip install openAI"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "from openai import OpenAI"
+      ],
+      "metadata": {
+        "id": "j6sqk3_7mXRB"
+      },
+      "execution_count": 4,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "from google.colab import  userdata\n",
+        "\n",
+        "# Retrive the API key from google secrets\n",
+        "OPENAI_API_KEY= userdata.get('OPENAI_API_KEY')\n",
+        "\n",
+        "openai_client = OpenAI(api_key=OPENAI_API_KEY)"
+      ],
+      "metadata": {
+        "id": "S_0WoynCmbRh"
+      },
+      "execution_count": 5,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "# Build a simple chatbot using systen & user prompts you are a trasvedl guide and plans itinaery based on the place given to you: The itinary is solid,in bullet points and popular attraction need to be there\n",
+        "eg: Delhi for 3 days\n",
+        "1.Day_1 Go to here\n",
+        "2.Day_2 Go to here\n",
+        "3.Day_3 Go to here\n",
+        "\n",
+        "Popular attractions not to miss-list of that"
+      ],
+      "metadata": {
+        "id": "sjQ1B3xjm4L6"
+      }
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "#open AI\n",
+        "\n",
+        "system_prompt=\"\"\"You are a Travel guide and plans itinary based on place given to you: The itinary should be solid, in bullet  point and popular attraction need to be there.\n",
+        "eg: Delhi for 3 days\n",
+        "\n",
+        " 1.Day_1 Go to here\n",
+        " 2.Day_2 Go to here\n",
+        " 3.Day_3 Go to here\n",
+        " Popular attractions not to miss-list of that\"\"\"\n",
+        "\n",
+        "\n",
+        "user_prompt=input('Enter the city you want to travel and numbers of days you have')\n",
+        "\n",
+        "response=openai_client.chat.completions.create(\n",
+        "    model=\"gpt-6-luna\",\n",
+        "    messages=[\n",
+        "        {\"role\": \"system\", \"content\": system_prompt},\n",
+        "        {\"role\": \"user\", \"content\": user_prompt}\n",
+        "    ])\n",
+        "\n",
+        "print(response.choices[0].message.content)\n"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "_cFqJc3Gnjt6",
+        "outputId": "f96927b5-7c3c-4e78-87f0-207cae702902"
+      },
+      "execution_count": 7,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Enter the city you want to travel and numbers of days you haveIndore 5\n",
+            "## Indore itinerary for 5 days\n",
+            "\n",
+            "### Day 1 – Old Indore and street food\n",
+            "- Visit **Rajwada Palace**, a landmark of the Holkar era.\n",
+            "- Walk around **Krishnapura Chhatris**.\n",
+            "- Stop at **Bada Ganpati Temple**.\n",
+            "- See the glasswork at **Kanch Mandir**.\n",
+            "- In the evening, eat your way around **Chappan Dukan**—try poha-jalebi, chaat and local snacks.\n",
+            "\n",
+            "### Day 2 – Palaces, museums and evening food\n",
+            "- Tour **Lal Bagh Palace**; check opening hours before you go.\n",
+            "- Visit the **Central Museum** for regional history and sculpture.\n",
+            "- See **Annapurna Temple**.\n",
+            "- Head to **Sarafa Bazaar** after dark for Indore’s famous street-food scene. It gets lively later in the evening.\n",
+            "\n",
+            "### Day 3 – Day trip to Ujjain\n",
+            "- Leave early for **Ujjain** (roughly 1.5–2 hours each way, depending on traffic).\n",
+            "- Visit **Mahakaleshwar Jyotirlinga Temple** and **Mahakal Lok**.\n",
+            "- Continue to **Harsiddhi Temple** and **Ram Ghat**.\n",
+            "- Return to Indore in the evening. Check temple schedules and booking requirements in advance, especially for special darshan.\n",
+            "\n",
+            "### Day 4 – Day trip to Mandu\n",
+            "- Set aside the full day for **Mandu**, around 2.5–3 hours each way.\n",
+            "- Explore **Jahaz Mahal**, **Hindola Mahal**, **Jami Masjid** and **Hoshang Shah’s Tomb**.\n",
+            "- Stop at **Roopmati’s Pavilion** for the views.\n",
+            "- Carry water and plan an early start; Mandu has several spread-out sights.\n",
+            "\n",
+            "### Day 5 – Nature and a relaxed finish\n",
+            "- Start with **Ralamandal Wildlife Sanctuary** for a walk and city views.\n",
+            "- If you’d rather take a longer nature outing, consider **Patalpani Waterfall**—best during or just after the monsoon, but check local safety conditions before visiting.\n",
+            "- Spend the afternoon at **Pipliyapala Regional Park** or browse local shops.\n",
+            "- Finish with a final meal of Indori favourites: **poha-jalebi, bhutte ka kees, garadu** (in season) or **shikanji**.\n",
+            "\n",
+            "### Popular attractions not to miss\n",
+            "- Rajwada Palace\n",
+            "- Lal Bagh Palace\n",
+            "- Kanch Mandir\n",
+            "- Sarafa Bazaar and Chappan Dukan\n",
+            "- Mahakaleshwar Temple and Mahakal Lok in Ujjain\n",
+            "- Jahaz Mahal and Roopmati’s Pavilion in Mandu\n",
+            "\n",
+            "**Tip:** Keep Ujjain and Mandu as separate full-day trips, and check current opening hours, temple arrangements and road conditions before setting out.\n"
+          ]
+        }
+      ]
+    }
+  ]
+}
